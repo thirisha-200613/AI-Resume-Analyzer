@@ -1,0 +1,355 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #243b64;
+    margin-bottom: 10px;
+}
+
+.container > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin: 20px 0 10px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: #3156a3;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #203d7a;
+}
+
+.results {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f4f7fc;
+    border-radius: 10px;
+}
+
+.results h2, .results h3 {
+    color: #243b64;
+    margin: 15px 0;
+}
+
+.progress-container {
+    width: 100%;
+    background: #ddd;
+    border-radius: 20px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: #3156a3;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    border-radius: 20px;
+    min-width: 45px;
+    transition: width 0.5s;
+}
+
+
+.download-btn {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    padding: 14px;
+    background: #218838;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.download-btn:hover {
+    background: #176b2b;
+}
+
+.skill-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0 25px;
+}
+
+.skill-card {
+    background: #e3eaf8;
+    color: #243b64;
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.matched-card {
+    background: #d4edda;
+    color: #155724;
+    padding: 10px 16px;
+    border-radius: 20px;
+}
+
+.missing-card {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 10px 16px;
+    border-radius: 20px;
+}
+
+.loader {
+    border: 6px solid #eee;
+    border-top: 6px solid #4169e1;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.reset-btn {
+    background-color: #777;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.reset-btn:hover {
+    background-color: #555;
+}
+
+/* Professional Dashboard */
+
+body {
+    background: #eef2f9;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #244b8f;
+    font-size: 30px;
+}
+
+.container > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 18px 0 8px;
+}
+
+input[type="file"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 7px;
+    background: #315da8;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.results {
+    margin-top: 35px;
+    padding: 25px;
+    background: #f8faff;
+    border-radius: 12px;
+    border: 1px solid #dce5f5;
+}
+
+.results h2 {
+    color: #244b8f;
+}
+
+.results h3 {
+    color: #333;
+    margin-top: 25px;
+}
+
+.results li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.progress-container {
+    width: 100%;
+    background: #ddd;
+    border-radius: 20px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: #315da8;
+    color: white;
+    text-align: center;
+    padding: 8px 0;
+    border-radius: 20px;
+    min-width: 0;
+}
+
+.download-btn {
+    display: block;
+    text-align: center;
+    background: #198754;
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 7px;
+    margin-top: 25px;
+}
+
+.download-btn:hover {
+    background: #146c43;
+}
+
+.reset-btn {
+    background: #777;
+}
+
+.skill-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.skill-card,
+.matched-card,
+.missing-card {
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.skill-card {
+    background: #e3eaf8;
+    color: #243b64;
+}
+
+.matched-card {
+    background: #d4edda;
+    color: #155724;
+}
+
+.missing-card {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .results {
+        padding: 15px;
+    }
+
+}
+
+.job-card {
+    background: white;
+    padding: 15px;
+    margin: 15px 0;
+    border-left: 5px solid #315da8;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.job-card h4 {
+    color: #244b8f;
+    margin: 5px 0;
+}
+
+.job-card p {
+    color: #555;
+}

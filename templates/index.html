@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI Resume Analyzer</h1>
+
+    <p>Analyze your resume and match it with job requirements.</p>
+
+    <!-- Resume Upload Form -->
+
+    <form id="resumeForm" method="POST" enctype="multipart/form-data">
+
+        <label>Upload Your Resume (PDF)</label>
+
+        <input type="file" name="resume" accept=".pdf" required>
+
+        <label>Paste Job Description</label>
+
+        <textarea name="job_description" rows="8"
+            placeholder="Enter job requirements here..." required></textarea>
+
+        <button type="submit">Analyze Resume</button>
+
+        <button type="reset" class="reset-btn">Clear Form</button>
+
+    </form>
+
+    <!-- Loading Animation -->
+
+    <div id="loading" style="display: none;">
+
+        <h3>Analyzing Your Resume...</h3>
+
+        <p>Please wait while we process your resume.</p>
+
+        <div class="loader"></div>
+
+    </div>
+
+
+    <!-- Analysis Results -->
+
+    {% if skills is defined %}
+
+    <div class="results">
+
+        <h2>Analysis Results</h2>
+
+
+        <!-- Detected Skills -->
+
+        <h3>Detected Skills</h3>
+
+        <div class="skill-container">
+
+            {% for skill in skills %}
+
+                <span class="skill-card">{{ skill }}</span>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Matched Skills -->
+
+        <h3>Matched Skills</h3>
+
+        <div class="skill-container">
+
+            {% for skill in matched %}
+
+                <span class="matched-card">{{ skill }}</span>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Missing Skills -->
+
+        <h3>Missing Skills</h3>
+
+        <div class="skill-container">
+
+            {% for skill in missing %}
+
+                <span class="missing-card">{{ skill }}</span>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Resume Evaluation -->
+
+        <h3>Overall Resume Evaluation</h3>
+
+        <h2>{{ evaluation }}</h2>
+
+
+        <!-- Improvement Suggestions -->
+
+        <h3>Resume Improvement Suggestions</h3>
+
+        <ul>
+
+            {% for recommendation in recommendations %}
+
+                <li>{{ recommendation }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+
+        <!-- Match Score -->
+
+        <h2>Resume Match Score: {{ score }}%</h2>
+
+        <div class="progress-container">
+
+            <div class="progress-bar" style="width: {{ score }}%;">
+
+                {{ score }}%
+
+            </div>
+
+        </div>
+
+
+        <!-- Skill Match Chart -->
+
+        <h3>Skill Match Visualization</h3>
+
+        <div style="width: 350px; margin: auto;">
+
+            <canvas id="skillChart"></canvas>
+
+        </div>
+        <h3>Recommended Job Roles & Skill Gaps</h3>
+
+{% for job in job_roles %}
+
+<div class="job-card">
+
+    <h4>{{ job.role }}</h4>
+
+    <p>Skill Match: {{ job.percentage }}%</p>
+
+    <p><strong>Available Skills:</strong></p>
+
+    <div class="skill-container">
+        {% for skill in job.matched_skills %}
+            <span class="matched-card">{{ skill }}</span>
+        {% endfor %}
+    </div>
+
+    <p><strong>Skills You Need to Learn:</strong></p>
+
+    <div class="skill-container">
+        {% for skill in job.missing_skills %}
+            <span class="missing-card">{{ skill }}</span>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endfor %}
+        <!-- Download PDF -->
+
+        <a class="download-btn" href="{{ url_for('download_report') }}">
+
+            Download PDF Report
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- Chart JavaScript -->
+
+{% if skills is defined %}
+
+<script>
+
+    const matchedCount = {{ matched|length }};
+
+    const missingCount = {{ missing|length }};
+
+    new Chart(document.getElementById("skillChart"), {
+
+        type: "pie",
+
+        data: {
+
+            labels: ["Matched Skills", "Missing Skills"],
+
+            datasets: [{
+
+                data: [matchedCount, missingCount]
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true
+
+        }
+
+    });
+
+</script>
+
+{% endif %}
+
+
+<!-- Loading Animation JavaScript -->
+
+<script>
+
+document.getElementById("resumeForm").addEventListener("submit", function() {
+
+    document.getElementById("loading").style.display = "block";
+
+});
+
+</script>
+
+
+<!-- Reset Button JavaScript -->
+
+<script>
+
+document.querySelector(".reset-btn").addEventListener("click", function() {
+
+    const results = document.querySelector(".results");
+
+    if (results) {
+
+        results.remove();
+
+    }
+
+    document.getElementById("loading").style.display = "none";
+
+});
+
+</script>
+
+
+</body>
+</html> 
